@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Men T-Shirt",
+    "price": 499,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
+    "description": "Comfortable cotton t-shirt for daily wear",
+    "category": "men",
+    "stock": 20
+  },
+  {
+    "title": "Women Kurti",
+    "price": 899,
+    "image": "https://images.unsplash.com/photo-1581044777550-4cfa60707c03",
+    "description": "Stylish women kurti with modern design",
+    "category": "women",
+    "stock": 15
+  },
+  {
+    "title": "Running Shoes",
+    "price": 1999,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "description": "Lightweight running shoes for sports",
+    "category": "footwear",
+    "stock": 10
+  },
+  {
+    "title": "Bluetooth Headphones",
+    "price": 2499,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+    "description": "Wireless noise cancelling headphones",
+    "category": "electronics",
+    "stock": 8
+  },
+  {
+    "title": "Laptop Backpack",
+    "price": 1299,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "description": "Waterproof laptop backpack",
+    "category": "bags",
+    "stock": 25
+  },
+  {
+    "title": "Smart Watch",
+    "price": 3499,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+    "description": "Fitness tracking smart watch",
+    "category": "electronics",
+    "stock": 12
+  },
+  {
+    "title": "Men Jeans",
+    "price": 1499,
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d",
+    "description": "Slim fit blue jeans",
+    "category": "men",
+    "stock": 18
+  },
+  {
+    "title": "Women Handbag",
+    "price": 1799,
+    "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3",
+    "description": "Elegant leather handbag",
+    "category": "women",
+    "stock": 7
+  },
+  {
+    "title": "Gaming Mouse",
+    "price": 999,
+    "image": "https://images.unsplash.com/photo-1527814050087-3793815479db",
+    "description": "RGB wired gaming mouse",
+    "category": "electronics",
+    "stock": 30
+  },
+  {
+    "title": "Office Chair",
+    "price": 5499,
+    "image": "https://images.unsplash.com/photo-1505843490701-5be5d1b1f4b4",
+    "description": "Ergonomic office chair for office setup",
+    "category": "furniture",
+    "stock": 5
+  }
+]

@@ -10,14 +10,16 @@ export default function Dashboard() {
   const [search, setSearch] = useState("");
   const { user, authenticated } = useContext(AuthContext);
   const { products, loading } = useContext(ProductContext);
+  const productList = Array.isArray(products) ? products : [];
+  const searchValue = search.toLowerCase();
+  const getSearchText = (value) => String(value ?? "").toLowerCase();
 
-  const filteredProducts = products.filter((product) => {
-    const searchValue = search.toLowerCase();
-
+  const filteredProducts = productList.filter((product) => {
     return (
-      product.name.toLowerCase().includes(searchValue) ||
-      product.desc.toLowerCase().includes(searchValue) ||
-      String(product.price).includes(searchValue)
+      getSearchText(product.name).includes(searchValue) ||
+      getSearchText(product.desc).includes(searchValue) ||
+      getSearchText(product.category).includes(searchValue) ||
+      getSearchText(product.price).includes(searchValue)
     );
   });
 
@@ -27,7 +29,7 @@ export default function Dashboard() {
       return;
     }
 
-    const selectedProduct = products.find(
+    const selectedProduct = productList.find(
       (product) => String(product.id) === String(id),
     );
 
@@ -78,6 +80,8 @@ export default function Dashboard() {
               price={item.price}
               discount={item.discount}
               image={item.image}
+              category={item.category}
+              stock={item.stock}
               onBuy={() => handleBuy(item.id)}
             />
           </Grid>

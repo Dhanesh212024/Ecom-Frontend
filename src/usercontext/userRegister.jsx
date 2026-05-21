@@ -66,7 +66,7 @@ export default function RegisterPage() {
 
     try {
       const base64 = await ImageConvert(file);
-      method.setValue("panImage", base64);
+      method.setValue("panImage", base64, { shouldValidate: true });
     } catch (error) {
       console.error("File convert error:", error);
     }
@@ -81,7 +81,7 @@ export default function RegisterPage() {
       reset();
       navigate("/login", {replace: true});
     } else {
-      alert("User is not Registered");
+      alert(response.message || "User is not Registered");
     }
   };
 

@@ -2,7 +2,7 @@ import axiosInstance from "./auth-api/axiosConnect";
 
 export const registerUser = async (data) => {
   try {
-    const response = await axiosInstance.post("/users", data);
+    const response = await axiosInstance.post("/auth/register", data);
 
     return {
       success: true,
@@ -11,39 +11,28 @@ export const registerUser = async (data) => {
   } catch (error) {
     console.error("Register API Error:", error);
 
-    return {
+    return {        
       success: false,
-      message: "Registration failed",
+      message: error.response?.data?.message || "Registration failed",
     };
   }
 };
 
 export const loginUser = async (data) => {
   try {
-    const response = await axiosInstance.get(`/users?email=${data.email}`);
-    const users = response.data;
-    if (!users.length) {
-      return {
-        success: false,
-        message: "User not found",
-      };
-    }
-    const user = users[0];
-    if (user.password !== data.password) {
-      return {
-        success: false,
-        message: "Invalid password",
-      };
-    }
+    const response = await axiosInstance.post("/auth/login", data);
+
     return {
       success: true,
-      data: user,
+      data: response.data.user,
+      message: response.data.message,
     };
   } catch (error) {
-    console.error("Login API Error:", error);
+    console.error("Login API Error:", error.response?.data || error.message);
+
     return {
       success: false,
-      message: "Something went wrong",
+      message: error.response?.data?.message || "Something went wrong",
     };
   }
 };
@@ -65,4 +54,3 @@ export const updateUser = async (id, data) => {
     };
   }
 };
-
